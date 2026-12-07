@@ -1,28 +1,12 @@
-
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useAppTheme } from "@/theme";
 
 export default function TabLayout() {
-  const { colors } = useAppTheme();
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          height: 60,
-          paddingTop: 6,
-          paddingBottom: 6,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: "500",
-        },
+        tabBarActiveTintColor: "#1d3dbb",
       }}
     >
       <Tabs.Screen
@@ -30,37 +14,34 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={String(color)} />
+            <Ionicons name="home" size={size} color={color as string}/>
           ),
         }}
       />
-
       <Tabs.Screen
         name="tools"
         options={{
           title: "Tools",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="grid-outline" size={size} color={String(color)} />
+            <Ionicons name="construct" size={size} color={color as string} />
           ),
         }}
       />
-
       <Tabs.Screen
         name="files"
         options={{
           title: "Files",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="folder-outline" size={size} color={String(color)} />
+            <Ionicons name="folder" size={size} color={color as string} />
           ),
         }}
       />
-
       <Tabs.Screen
         name="settings"
         options={{
           title: "Settings",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="settings-outline" size={size} color={String(color)} />
+            <Ionicons name="settings" size={size} color={color as string} />
           ),
         }}
       />
