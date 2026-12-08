@@ -1,9 +1,11 @@
 import { View, Text, StyleSheet } from "react-native";
 import { useAppTheme } from "../../theme";
 import Button from "../../components/ui/Button";
+import { useRouter } from "expo-router";
 
 export default function HomeScreen() {
   const { colors } = useAppTheme();
+  const router = useRouter();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -14,7 +16,9 @@ export default function HomeScreen() {
 
       <Button
         title="Image to PDF"
-        onPress={() => console.log("Image to PDF pressed")}
+        onPress={() => {
+          router.push("/image-to-pdf");
+        }}
       />
       <View style={styles.gap} />
       <Button
