@@ -1,9 +1,11 @@
+import { useAppTheme } from "@/theme";
 import { View, Text , StyleSheet } from "react-native";
 
 export default function FilesScreen() {
+  const {colors ,fontSize} = useAppTheme()
   return (
-     <View style={styles.container}>
-       <Text style={styles.title}>Files</Text>
+     <View style={[styles.container , {backgroundColor: colors.background}]}>
+       <Text style={[styles.title , {color:colors.text }]}>Files</Text>
      </View>
    );
  }

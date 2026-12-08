@@ -1,17 +1,27 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
+import { useAppTheme } from "../../theme";
+import Button from "../../components/ui/Button";
 
 export default function HomeScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>PaperFlow</Text>
-      <Text style={styles.tagline}>Your documents, simplified.</Text>
+  const { colors } = useAppTheme();
 
-      <Pressable
-        style={styles.button}
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Text style={[styles.title, { color: colors.text }]}>PaperFlow</Text>
+      <Text style={[styles.tagline, { color: colors.textSecondary }]}>
+        Your documents, simplified.
+      </Text>
+
+      <Button
+        title="Image to PDF"
         onPress={() => console.log("Image to PDF pressed")}
-      >
-        <Text style={styles.buttonText}>Image to PDF</Text>
-      </Pressable>
+      />
+      <View style={styles.gap} />
+      <Button
+        title="Scan Document"
+        variant="secondary"
+        onPress={() => console.log("Scan pressed")}
+      />
     </View>
   );
 }
@@ -21,29 +31,18 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFFFFF",
     padding: 24,
   },
   title: {
     fontSize: 32,
     fontWeight: "bold",
-    color: "#0F172A",
   },
   tagline: {
     fontSize: 16,
-    color: "#64748B",
     marginTop: 8,
     marginBottom: 32,
   },
-  button: {
-    backgroundColor: "#2563EB",
-    paddingVertical: 14,
-    paddingHorizontal: 28,
-    borderRadius: 14,
-  },
-  buttonText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "600",
+  gap: {
+    height: 12,
   },
 });

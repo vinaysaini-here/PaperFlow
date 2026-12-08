@@ -1,9 +1,12 @@
 import { View, Text, StyleSheet } from "react-native";
+import { useAppTheme } from "@/theme";
 
 export default function ToolsScreen() {
+  const {colors , fontSize} = useAppTheme()
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tools</Text>
+    <View style={[styles.container , {backgroundColor : colors.background}]}>
+      <Text style={[styles.title , {color: colors.text} , ]}>Tools</Text>
     </View>
   );
 }
