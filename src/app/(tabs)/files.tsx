@@ -6,17 +6,14 @@ import * as Sharing from "expo-sharing";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppTheme } from "../../theme";
 import Card from "../../components/ui/Card";
+import { formatSize } from "../../utils/format";
 import {
   listPdfs,
   deletePdf,
   SavedFile,
 } from "../../services/file-system-service";
 
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
+
 
 export default function FilesScreen() {
   const { colors } = useAppTheme();
@@ -71,7 +68,7 @@ export default function FilesScreen() {
             color={colors.textSecondary as string}
           />
           <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
-            Abhi koi PDF save nahi hui
+            No PDF is saved  till now..
           </Text>
         </View>
       ) : (
